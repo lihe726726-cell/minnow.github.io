@@ -111,6 +111,16 @@ function chipStatus(job) {
   return node('span', value, 'chip' + tone);
 }
 
+function sourceLink(job, label) {
+  if (!job.url || !/^https:\/\//i.test(job.url)) return null;
+  const link = node('a',label,'source-link');
+  link.href = job.url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.setAttribute('aria-label',label+' · '+job.co+' · '+job.job+'（新标签页）');
+  return link;
+}
+
 function statusSelect(job) {
   const value = statusFor(job);
   const select = node('select', '', 'row-status');
@@ -153,12 +163,16 @@ function render() {
     statusCell.append(editing ? statusSelect(job) : chipStatus(job));
     const matchCell = node('td','');
     matchCell.append(node('span',job.match,'chip'+(job.match === '同岗线索' ? ' good' : job.match === '相近或信息待核' ? ' review' : '')));
-    tr.append(main,node('td',job.city || '未填写'),statusCell,matchCell);
+    const sourceCell = node('td','','source-cell');
+    const linkLabel = job.match === '同岗线索' ? '查看 JD' :
+      job.match === '公告或招聘入口' ? '招聘入口' : '查看线索';
+    sourceCell.append(sourceLink(job,linkLabel) || node('span','未找到','muted'));
+    tr.append(main,node('td',job.city || '未填写'),statusCell,matchCell,sourceCell);
     fragment.append(tr);
   }
   if (!filtered.length) {
     const cell = node('td','没有符合当前筛选的岗位。');
-    cell.colSpan = 4;
+    cell.colSpan = 5;
     const tr = node('tr','');
     tr.append(cell); fragment.append(tr);
   }
@@ -191,13 +205,8 @@ function showDetail(job) {
   fields.filter(([,value]) => value).forEach(([label,value]) => data.append(node('dt',label),node('dd',value)));
   const body = el('dialog-body');
   body.replaceChildren(data);
-  if (job.url && /^https:\/\//i.test(job.url)) {
-    const link = node('a','打开来源页面');
-    link.href = job.url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    body.append(link);
-  }
+  const link = sourceLink(job,'打开来源页面');
+  if (link) body.append(link);
   el('details').showModal();
 }
 
