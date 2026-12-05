@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="秋招岗位、投递进度与职位描述">
+  <title>秋招求职看板</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="jobs.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="./"><span class="mark" aria-hidden="true">▥</span> 我的求职记录</a>
+      <button id="edit" class="secondary" type="button" aria-pressed="false">编辑状态</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <div><h1 id="title">秋招求职看板</h1><p>投递进度、岗位方向与 JD</p></div>
+      <p id="snapshot" class="snapshot"></p>
+    </section>
+    <section class="metrics" aria-label="投递概览">
+      <article><span>岗位记录</span><strong id="total">—</strong></article>
+      <article><span>涉及公司</span><strong id="companies">—</strong></article>
+      <article><span>地点含上海</span><strong id="shanghai">—</strong></article>
+      <article><span>财务及审计</span><strong id="finance">—</strong></article>
+    </section>
+    <section id="editor" class="editor" aria-label="状态更新" hidden>
+      <p>状态修改会立即显示并保存到当前浏览器。导出 <code>jobs.js</code> 并提交到站点仓库后，其他设备可看到新版本。</p>
+      <div class="edit-actions">
+        <button class="primary" id="export" type="button">导出更新</button>
+        <label class="secondary import">导入更新<input id="import" type="file" accept=".js,application/javascript,text/javascript"></label>
+        <a class="secondary" id="repo" hidden>在 GitHub 更新数据</a>
+      </div>
+      <p id="notice" role="status"></p>
+    </section>
+    <section class="panel" aria-labelledby="records">
+      <div class="panel-head">
+        <div><h2 id="records">岗位明细</h2><p id="result-count" aria-live="polite"></p></div>
+        <label class="search"><span class="sr-only">搜索公司、岗位或地点</span><input id="search" type="search" placeholder="搜索公司、岗位或地点"></label>
+      </div>
+      <div class="filters">
+        <label>岗位方向<select id="family"></select></label>
+        <label>地点<select id="city"></select></label>
+        <label>投递状态<select id="status"></select></label>
+        <label>JD 核对<select id="match"></select></label>
+      </div>
+      <div class="table-scroll"><table>
+        <thead><tr><th scope="col">公司与岗位</th><th scope="col">地点</th><th scope="col">投递状态</th><th scope="col">JD 核对</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+      <nav class="pagination" aria-label="分页">
+        <button class="secondary" id="prev" type="button">上一页</button>
+        <span id="page"></span>
+        <button class="secondary" id="next" type="button">下一页</button>
+      </nav>
+    </section>
+    <footer>地点和原始状态来自投递表。JD 线索以链接页面对应的地点、届别和方向为准。</footer>
+  </main>
+  <dialog id="details" aria-labelledby="dialog-title">
+    <button class="secondary close" id="close" type="button">关闭</button>
+    <p class="muted" id="dialog-company"></p>
+    <h2 id="dialog-title"></h2>
+    <div id="dialog-body"></div>
+  </dialog>
+</body>
+</html>
